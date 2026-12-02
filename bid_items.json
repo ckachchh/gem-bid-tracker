@@ -4763,7 +4763,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 193,
 "v": 3
 },
@@ -9775,7 +9776,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-25",
+"on": "2026-12-02",
+"src": "manual",
 "total": 2,
 "v": 3
 },
@@ -18019,7 +18021,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 103,
 "v": 3
 },
@@ -20818,20 +20821,28 @@ null
 "v": 3
 },
 "GEM/2026/B/7959225": {
+"h": {
+"dept": "Home Affairs And Justice Department Punjab",
+"ms": "Punjab",
+"off": "It & T",
+"org": "Punjab Police",
+"ra": "Y"
+},
+"hv": 2,
 "items": [
 [
 "High End Laptop - Notebook",
 100,
 [
 "Chandigarh"
-]
+],
+[],
+0
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Chandigarh"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 100,
 "v": 3
 },
@@ -21980,6 +21991,32 @@ null
 "on": "2026-10-30",
 "states": [],
 "total": 3,
+"v": 3
+},
+"GEM/2026/B/7968866": {
+"h": {
+"dept": "Department Of Military Affairs",
+"ms": "Ministry Of Defence",
+"off": "",
+"org": "Indian Air Force",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"High End Desktop Computer",
+200,
+[],
+[
+"SOUTH DELHI"
+],
+1
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 200,
 "v": 3
 },
 "GEM/2026/B/7969373": {
@@ -23359,6 +23396,41 @@ null
 "total": 5,
 "v": 3
 },
+"GEM/2026/B/7977287": {
+"h": {
+"dept": "Home Department Odisha",
+"ms": "Odisha",
+"off": "Cp Office Bhubaneswar",
+"org": "Police Commissionerate Bhubaneswar-cuttack",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+60,
+[
+"Odisha"
+],
+[],
+1
+],
+[
+"All In One PC (V2)",
+8,
+[
+"Odisha"
+],
+[],
+0
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 68,
+"v": 3
+},
 "GEM/2026/B/7977852": {
 "h": {
 "dept": "Department Of Defence",
@@ -23792,7 +23864,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-25",
+"on": "2026-12-02",
+"src": "manual",
 "total": 1,
 "v": 3
 },
@@ -29038,720 +29111,928 @@ null
 "v": 3
 },
 "GEM/2026/B/8004379": {
+"h": {
+"dept": "Ministry Of Tribal Affairs",
+"ms": "Ministry Of Tribal Affairs",
+"off": "Delhi",
+"org": "National Education Society For Tribal Students",
+"ra": "N"
+},
+"hv": 2,
 "items": [
 [
 "Iron Bed",
 95,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Laptop",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Lithium Inverter",
 4,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "WATER TANK 500 LTR",
 6,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Bullet Camera",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Dome Camera",
 25,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "CAT6 Cable",
 8,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "4-Port PoE Switch",
 8,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "8-Port PoE Switch",
 9,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "32-Channel NVR",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Indoor PoE Rack",
 80,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "RJ45 Connectors",
 100,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "HDMI Cable",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Wi-Fi Router",
 6,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "PVC PIPE",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "4U Rack",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "CCTV Pole With Rack",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Ceiling Fan 1200 MM",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "16A Socket",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "16A Switch",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "12A Switch",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "12A Socket",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "40A Socket",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "40A Switch",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "3-Way Modular Box",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "12-Way Modular Plate",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "6-Way Modular Plate",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "2.5 Sq. Mm Wire",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Double-Switch Fan Regulator",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Three-Pin Plug",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "0.75-Inch CPVC Pipe",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch CPVC Tee",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch CPVC Connector",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch CPVC Bend",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch Ball Valve",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch CPVC Pipe",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1.25-Inch CPVC Tee",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1.25-Inch CPVC Connector",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1.25-Inch CPVC Bend",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1.25-Inch Ball Valve",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Brass Water Tap",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Teflon Tape",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "CPVC Solvent Cement",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Water Tank Float Ball Valve",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Wash-Basin Tap Connector Pipe",
 50,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "LED Tube Light 22 W",
 100,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Rechargeable LED Bulb 12W",
 100,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1-Inch Black Pipe",
 500,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "TV 65 INCH",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "SHAWER",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "WATER 1000 LTR",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "WASHBASIN TAPE BRASS",
 20,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "CONNECTION PIPE",
 100,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "WASHER",
 100,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "IRON PIPE WITH FITTENG WITH FLAG",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "FLUSH FITTING KIT",
 20,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "WALKIE TALKIE",
 6,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "JUNCTION BOX",
 60,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "HDD DISK 6 TB",
 4,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "CCTV INSTALATION PER CAMERA",
 90,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "INK TANK COLOUR PRINTRT",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "MOUSE",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "KEYBOARD",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "MOUSE PAD",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "PEN DRIVE 32 GB",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "PEN DRIVE 16 GB",
 2,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "FLY CATCHER MACHINE",
 4,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "AIR FRESHNER",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "HAND SHOP MACHINE",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "GRASS CUTTEING MACHINE",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "GRASS CUTTER WIRE PACK",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "GLOVES L CRYSTAL C",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "HIGHT CHART",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "DIGITAL SCALE ADULT",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "STETHOSCOPE",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "DIGITAL THERMOMETER",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "THERMO OVAL",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "GLUCO ONE METER BG03 DR.MORPEN WITH 25 STRIP",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "B P MERCURY AJAY",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "ACCUSURE LIFE STIRP 50 ST",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "A C 1 5 TON",
 4,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "PA SYSTEM WITH ALL",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "MONITOR 17 INCH",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "AIR FRESHNER REFIL",
 30,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Galvanized Iron Wire",
 1000,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Potato Peeler",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Vegetable Cutter",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "0.75 Sq. Mm Wire",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "1.5 Sq. Mm Wire",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "4 Sq. Mm Wire",
 5,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Pin Notice Board",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "White Board",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Wooden File Box",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Newspaper Stand",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Magazine Stand",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Mosquito Net",
 450,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Notice Board 3 Ft X 5 Ft",
 4,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Notice Board 4 Ft X 5 Ft",
 6,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Room Freshener Machine",
 10,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Acrylic Notepad",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ],
 [
 "Acrylic Table",
 1,
 [
 "Rajasthan"
-]
+],
+[],
+null
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Rajasthan"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 4598,
 "v": 3
 },
@@ -41780,7 +42061,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 1665,
 "v": 3
 },
@@ -78682,7 +78964,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 1685,
 "v": 3
 },
@@ -83822,20 +84105,28 @@ null
 "v": 3
 },
 "GEM/2026/B/8125354": {
+"h": {
+"dept": "Department Of Atomic Energy",
+"ms": "Pmo",
+"off": "Bbci",
+"org": "Dr Bhubanesar Borooah Cancer Institute Bbci",
+"ra": "Y"
+},
+"hv": 2,
 "items": [
 [
 "Entry And Mid Level Desktop Computer",
 350,
 [
 "Assam"
-]
+],
+[],
+1
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Assam"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 350,
 "v": 3
 },
@@ -90565,20 +90856,28 @@ null
 "v": 3
 },
 "GEM/2026/B/8134868": {
+"h": {
+"dept": "Shri Mata Vaishno Devi University",
+"ms": "Jammu & Kashmir",
+"off": "Katra Reasi",
+"org": "Shri Mata Vaishno Devi University",
+"ra": "Y"
+},
+"hv": 2,
 "items": [
 [
 "All In One PC (V2)",
 95,
 [
 "Jammu & Kashmir"
-]
+],
+[],
+0
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Jammu & Kashmir"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 95,
 "v": 3
 },
@@ -114659,7 +114958,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 70,
 "v": 3
 },
@@ -121020,6 +121320,149 @@ null
 "total": 6,
 "v": 3
 },
+"GEM/2026/B/8182545": {
+"h": {
+"dept": "Airports Authority Of India (aai)",
+"ms": "Ministry Of Civil Aviation",
+"off": "Aai Rhq Nr",
+"org": "Airports Authority Of India ,rhq Nr - Rangpuri",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"43INNCH DIPLAY",
+3,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"55INNCH DIPLAY",
+1,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"WORKSTATION",
+1,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"EQUIPMENTRACK",
+1,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"PVC_CODUIT",
+300,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"3CORE2POINT5_CABLE",
+300,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"CAT6_CABLE",
+305,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"SOCKET_SWITCH",
+10,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"8PORT_POE_SWITCH",
+3,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"SS_STRUCTURE",
+1,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"INTEGRATION_DISPLAY",
+4,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"TERMINATION-CAT6",
+15,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"RJ45_FACEPLATE",
+6,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"OUDOR_SENSOR",
+2,
+[
+"Uttar Pradesh"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 952,
+"v": 3
+},
 "GEM/2026/B/8182561": {
 "items": [
 [
@@ -121393,6 +121836,311 @@ null
 "Madhya Pradesh"
 ],
 "total": 3,
+"v": 3
+},
+"GEM/2026/B/8183146": {
+"h": {
+"dept": "Information Technology Department Jammu And Kashmir",
+"ms": "Jammu & Kashmir",
+"off": "Civil Sectt",
+"org": "Information Technology Department",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Server Or Network Rack (V2)",
+24,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Ethernet Cables",
+33855,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Copper Patch Cord",
+2606,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Copper Patch Cord",
+2606,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Core Switch",
+2,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Distribution Switch",
+3,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"48 Port Non PoE Access Switch With 10G Uplinks",
+46,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"24-port MultiGig PoE Access Switch",
+2,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"WAN Internet Router",
+2,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Next Generation Firewall",
+2,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Rack Mounted Server With Enterprise IT Operations Management Platform",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Server Management Infrastructure Refer DPR Detailed Specification",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"IP Phone Refer DPR Detailed Specification",
+20,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Network Management System Platform",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Network Access Control AAA Platform",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"SFP Transceiver Modules Lot",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"48 Port Rack Mounted Patch Panel",
+46,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"24 Port Rackmounted Patch Panel",
+2,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Single Face Plate With Keystone Jack And Back Box",
+2606,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Single Mode Armoured Fibre Optic Cable",
+500,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Multimode Armoured Fibre Optic Cable",
+864,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Rack Mount Fibre LIU Patch Panel",
+29,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"24 Core Loaded Optical Fibre Distribution Box",
+5,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"PVC Conduit 25 Mm",
+1564,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"PVC Cable Manager And Consumables",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"12U Network Rack With Accessories",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Rugged Armoured Fibre Patch Cords Lot",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"RJ45 Connectors Cat6A Field Mount Plugs Lot",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"UPS With Associated Power Distribution",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Miscellaneous Electrical And Network Completion Items",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Fibre Splicing Documentation And Node Testing",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+],
+[
+"Operations And Management Three Onsite Personnel For One Year",
+1,
+[
+"Jammu & Kashmir"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 44797,
 "v": 3
 },
 "GEM/2026/B/8183177": {
@@ -124112,6 +124860,68 @@ null
 "total": 2,
 "v": 3
 },
+"GEM/2026/B/8187883": {
+"h": {
+"dept": "Co-operation Department Odisha",
+"ms": "Odisha",
+"off": "Head Office",
+"org": "Odisha State Cooperative Bank Ltd",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"DESKTOP PACS",
+2708,
+[
+"Odisha"
+],
+[],
+null
+],
+[
+"A4 And Legal Size Multifunction Printer (MFP)",
+2708,
+[
+"Odisha"
+],
+[],
+null
+],
+[
+"Line Interactive UPS With AVR (V2)",
+2708,
+[
+"Odisha"
+],
+[],
+null
+],
+[
+"L 1 Fingerprint Registered Device Scanners For Bio - Metric Authentication (UIDAI) (V2)",
+2708,
+[
+"Odisha"
+],
+[],
+null
+],
+[
+"Video Conferencing Camera / Web Camera (V2)",
+2708,
+[
+"Odisha"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 13540,
+"v": 3
+},
 "GEM/2026/B/8187919": {
 "items": [
 [
@@ -125149,6 +125959,590 @@ null
 "Andhra Pradesh"
 ],
 "total": 1,
+"v": 3
+},
+"GEM/2026/B/8189587": {
+"h": {
+"dept": "Department Of Space",
+"ms": "Department Of Space",
+"off": "Liquid Propulsion Systems Centre",
+"org": "Indian Space Research Organization",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"SNAP ON OR STAHLWILLE MAKE FOLLOWING GENERAL TOOLS 9 Pc Metric L Shaped Ball Hex Wrench Set",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Ball Peen Hammer 12 Ounce Fiberglass Handle Wit Cushion Grip",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Stud Extractor Set Of 5 Pc Stud Extractor Rolled Thread",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point Size 7mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 8mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 10mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 11mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 12mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 13mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 16mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 17mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 18mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chromeplated Polished 6 Point And Size 19mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 22mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"L Type Angled Hollow Socket Wrenches Chrome Plated Polished 6 Point And Size 24mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 18 To 19 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 20 To 22 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 21 To 23 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 24 To 26 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 25 To 22 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 27 To 29 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 30 To 32 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 36 To 41 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double End Deep Offset Wrenches Set Metric 2M 46 To 50 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Flat Tip Screwdriver Length 3point7 By 8 Inches Approx Blade Length 1 Point 1 By 2 Inch Tip Size 3 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Flat Tip Screwdriver Comfort Grip Handle Overall Length 9point3 By 4 Inch Approx Blade Length 6inch Tip Size 3 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Flat Tip Screwdriver Comfort Grip Handle Overall Length 7point3 By 4 Inch Approx Blade Length 4inch Tip Size 3 By 16inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Flat Tip Screwdriver Comfort Grip Handle, Overall Length 10 Point 3 By 16 Inch Approx Blade Length 6 Inch Tip Size 1 By 4 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Flat Tip Screwdriver Comfort Grip Handle Overall Length 12 Point 9 By 16 Inch Approx Blade Length 8 Inch Tip Size 5 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Slotted Screw Drivers With Cabinet Tip Comfort Grip Handle Overall Length 6 Point 11 By 16 Inch Approx Blade Length 4 Inch Tip Width 1 By 8 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Slotted Screw Drivers With Cabinet Tip Comfort Grip Handle Overall Length 6 Point 13 By 16 Inch Approx Blade Length 3 Inch Tip Width 3 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Slotted Screw Drivers With Cabinet Tip Comfort Grip Handle Overall Length 9 Point 3 By 4 Inch Approx Blade Length 6 Inch Tip Width 3 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Slotted Screw Drivers With Cabinet Tip Comfort Grip Handle Overall Length 13 Point 11 By 16 Inch Approx Blade Length 10 Tip Width 3 By 16",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Screw Drivers With Thin Balde Premium Comfort Grip Handle And Blade Overall Length 7 Point 15 By 16 Inch Approx Blade Length 4 Inch Tip Width 1 By 4 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Screw Drivers With Thin Balde Premium Comfort Grip Handle And Blade Overall Length 6 Point11 By 16 Inch Approx Blade Length 3 Inch Tip Width 3 By 16 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 3 Point 13 By 16 Inch Approx Size 6x7 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric, Overall Length 4 Point 3 By 16 Inch Approx Size 7x8 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench In Metric Size Material High Performance Alloy Steel Overall Length 138 Mm Approx Size 8x9 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench In Metric Size Material High Performance Alloy Steel Overall Length 138 Mm Approx Size 8x10 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metri, Overall Length 5 Point 3 By 8 Inch Approx Size 10x11 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Overall Length 151 Mm Approx Size 11x13 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 6 Point3 By 16 Inch Approx Size 12x13 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Open End Wrench In Metric Size Material High Performance Alloy Steel Overall Length 168 Mm Approx Size 12x14 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 7 Point 1 By 32 Approx Size 14x15 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 8 Point 3 By 32 Inch Approx Size 16x18 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 8 Point 17 By32 Inch Approx Size 17x19 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Open End Wrench In Metric Size Material High Performance Alloy Steel Overall Length 225 Mm Approx Size 19x22 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 10 Point 17 By 32 Inch Approx Size 21x24 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 10 Point3 By 4 Approx Size 22x24 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 13point5 By 16 Inch Approx Size 27x30 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Double Head Open End Wrench Chrome Satin Finish Metric Overall Length 14 Point 1 By 2 Approx Size 30x32 Mm",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Three Jaw Pressure Screw Puller Capacity 12 Point1 By 2 Ton Maximum Reach 15 Inch Inside Spread 11 Point 1 By 2 Inch Outside Spread 13 Point3 By 4",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Three Jaw Pressure Screw Puller 2 Point 1 By 2 Ton Maximum Reach 2 Point 1 By 2 Inch Inside Spread 3 Point 1 By 4 Inch Outside Spread 3 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"3 Inch Stainless Scissors High Quality Stainless Steel Compact 3 Inch Long Approx",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Each Of Hand Warding Square Three Square Half Round And Round Supplied In A Snap Shut Plastic Wallet",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Hacksaw Blades Pack Of 10 Length 250 Mm 32 TPI",
+100,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"A Professional And Strong Hacksaw Frame Supplied With 300 Mm 12 Inch Reliable And Shatterproof Bi Metal Blade 24 TPI",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Industrial Grade Stock Size 1 By 4 Inch Blade Width 5 By 16 Inch Length 5 Inch Cold Chisel",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Pipe Chain Wrench Heat Treated Pipe Diameter Capacity 4 Inch Handle Length 12 Inch Chain Length 16 Inch Forged Strong I Beam Handle",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"1 By 4 Inch Drive Screw Driver Bit Socket Slotted Tip Size 5 By 32 Socket Length 13 By 16 Overall Length 1 Point 13 By 32 Bit Length 5 By 8 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Size 7 By 32 Inch Socket Length 13 By 16 Inch Overall Length 1 Point 13 By 32 Inch Approx Bit Length 5 By 8 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Bit Length 5 By 8 Inch",
+10,
+[
+"Kerala"
+],
+[],
+null
+],
+[
+"Telescopic Inspection Mirror Mirror Diameter 1point By 4 Inch Overall Length 6 Point 1 By 2 Inch Approx Extends To 35 Inch Approx",
+10,
+[
+"Kerala"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 720,
 "v": 3
 },
 "GEM/2026/B/8189604": {
@@ -130301,20 +131695,28 @@ null
 "v": 3
 },
 "GEM/2026/B/8198726": {
+"h": {
+"dept": "Department Of Health And Family Welfare",
+"ms": "Ministry Of Health And Family Welfare",
+"off": "Rajkot Gujarat",
+"org": "All India Institute Of Medical Sciences (aiims)",
+"ra": "N"
+},
+"hv": 2,
 "items": [
 [
 "All In One PC (V2)",
 150,
 [
 "Gujarat"
-]
+],
+[],
+0
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Gujarat"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 150,
 "v": 3
 },
@@ -130659,7 +132061,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 1320,
 "v": 3
 },
@@ -132423,27 +133826,37 @@ null
 "v": 3
 },
 "GEM/2026/B/8203174": {
+"h": {
+"dept": "Revenue And Forest Department Maharashtra",
+"ms": "Maharashtra",
+"off": "Dslr Nashik",
+"org": "",
+"ra": "N"
+},
+"hv": 2,
 "items": [
 [
 "Entry And Mid Level Laptop - Notebook",
 100,
 [
 "Maharashtra"
-]
+],
+[],
+1
 ],
 [
 "Scanner (V3)",
 23,
 [
 "Maharashtra"
-]
+],
+[],
+null
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Maharashtra"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 123,
 "v": 3
 },
@@ -132872,34 +134285,46 @@ null
 "v": 3
 },
 "GEM/2026/B/8204444": {
+"h": {
+"dept": "Ahmedabad",
+"ms": "Gujarat",
+"off": "Ahmedabad",
+"org": "The Gujarat State Cooperative Bank Ltd.",
+"ra": "Y"
+},
+"hv": 2,
 "items": [
 [
 "Entry And Mid Level Desktop Computer",
 465,
 [
 "Gujarat"
-]
+],
+[],
+1
 ],
 [
 "A4 And Legal Size Multifunction Printer (MFP)",
 465,
 [
 "Gujarat"
-]
+],
+[],
+null
 ],
 [
 "Line Interactive UPS With AVR (V2)",
 465,
 [
 "Gujarat"
-]
+],
+[],
+null
 ]
 ],
 "ok": true,
-"on": "2026-10-30",
-"states": [
-"Gujarat"
-],
+"on": "2026-12-02",
+"src": "manual",
 "total": 1395,
 "v": 3
 },
@@ -135930,6 +137355,248 @@ null
 "on": "2026-10-30",
 "states": [],
 "total": 1,
+"v": 3
+},
+"GEM/2026/B/8209953": {
+"h": {
+"dept": "Department Of Justice",
+"ms": "Ministry Of Law And Justice",
+"off": "High Court Of Manipur",
+"org": "",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"SITC Of 24 Inch Interactive Touch Screen Display",
+12,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Thin Client Or Micro PC Or Mini PC",
+12,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 65 Inch Ultra HD Professional Large Format Display",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of All In One PC I5 23 5 Inch Display",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Full HD PTZ Hybrid VC Camera",
+12,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of PTZ Camera Ceiling Mount Kit",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Full HD Document Camera",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Video Recording And Streaming Device",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Table Top Gooseneck Microphone With LED Indication",
+28,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Digital Audio Signal Processor",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 150 Watt Audio Amplifier",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 50 Watt Wall Mount Speaker",
+8,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 25 Watt Wall Mount Speaker",
+8,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 6U Wall Mount Rack",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Full HDMI Video Mixing Switcher",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Full HDMI Splitter With 1 Input And 4 Outputs",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Ultra HD HDMI Cable 15 Meters",
+20,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Ultra HD HDMI Cable 10 Meters",
+8,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of USB Booster Cable 3 10 Meter",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 3 KVA Online UPS",
+4,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"Installation And Commissioning Other Required Cables And Accessories",
+1,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Modular Table",
+12,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of Non Revolving And Non Tilting Chair With Armrest",
+12,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"SITC Of 25-Watt Wall Mount Speaker For Existing Hybrid Courtroom Audio System",
+82,
+[
+"Manipur"
+],
+[],
+null
+],
+[
+"Installation And Commissioning Of Additional 25 Watt Wall Mount Speakers",
+1,
+[
+"Manipur"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 264,
 "v": 3
 },
 "GEM/2026/B/8209984": {
@@ -140530,7 +142197,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 650,
 "v": 3
 },
@@ -163915,7 +165583,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 604,
 "v": 3
 },
@@ -167909,7 +169578,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 400,
 "v": 3
 },
@@ -182913,7 +184583,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 19,
 "v": 3
 },
@@ -183344,7 +185015,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 1,
 "v": 3
 },
@@ -189014,7 +190686,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 49,
 "v": 3
 },
@@ -189451,7 +191124,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-18",
+"on": "2026-12-02",
+"src": "manual",
 "total": 2900,
 "v": 3
 },
@@ -211338,7 +213012,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-23",
+"on": "2026-12-02",
+"src": "manual",
 "total": 71,
 "v": 3
 },
@@ -211560,6 +213235,113 @@ null
 "ok": true,
 "on": "2026-11-24",
 "total": 1,
+"v": 3
+},
+"GEM/2026/B/8309604": {
+"h": {
+"dept": "Department Of Electronics And Information Technology",
+"ms": "Ministry Of Electronics And Information Technology",
+"off": "Corporate Office",
+"org": "Csc E-governance Services India Limited",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Laptop Or Desktop",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Monitor",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Multi Functional Device MFD Printer",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"White Screen",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Focus Light",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Surge Protector Spike",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Iris Device Specification",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Camera",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Finger Print Device Specification -Slap Scanner",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+],
+[
+"Global Navigation Satellite System GNSS Device",
+500,
+[
+"Uttar Pradesh"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 5000,
 "v": 3
 },
 "GEM/2026/B/8309618": {
@@ -219470,6 +221252,41 @@ null
 "total": 3,
 "v": 3
 },
+"GEM/2026/B/8320864": {
+"h": {
+"dept": "Indian Railways",
+"ms": "Ministry Of Railways",
+"off": "South Eastern Railway",
+"org": "South Eastern Railway",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+4,
+[
+"West Bengal"
+],
+[],
+1
+],
+[
+"Multimedia Projector (MMP)",
+4,
+[
+"West Bengal"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 8,
+"v": 3
+},
 "GEM/2026/B/8320868": {
 "h": {
 "dept": "Department Of Electronics And Information Technology",
@@ -225319,6 +227136,209 @@ null
 "ok": true,
 "on": "2026-11-30",
 "total": 1,
+"v": 3
+},
+"GEM/2026/B/8332253": {
+"h": {
+"dept": "Department Of Financial Services",
+"ms": "Ministry Of Finance",
+"off": "Shimla",
+"org": "Central Bank Of India",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+10,
+[
+"Himachal Pradesh"
+],
+[],
+1
+],
+[
+"Entry And Mid Level Desktop Computer",
+10,
+[
+"Himachal Pradesh"
+],
+[],
+1
+],
+[
+"A4 And Legal Size Multifunction Printer (MFP)",
+4,
+[
+"Himachal Pradesh"
+],
+[],
+null
+],
+[
+"A4 And Legal Size Multifunction Printer (MFP)",
+1,
+[
+"Himachal Pradesh"
+],
+[],
+null
+],
+[
+"Passbook Or Bankbook Printer",
+5,
+[
+"Himachal Pradesh"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 30,
+"v": 3
+},
+"GEM/2026/B/8333150": {
+"h": {
+"dept": "Cultural Affairs Department Assam",
+"ms": "Assam",
+"off": "Dighali Pukhuripar Jnb Road Panbazaar Guwahati",
+"org": "Directorate Of Library Services",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+15,
+[
+"Assam"
+],
+[],
+1
+],
+[
+"Line Interactive UPS With AVR (V2)",
+15,
+[
+"Assam"
+],
+[],
+null
+],
+[
+"A4 And Legal Size Multifunction Printer (MFP)",
+1,
+[
+"Assam"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 31,
+"v": 3
+},
+"GEM/2026/B/8333186": {
+"h": {
+"dept": "Department Of Higher Education",
+"ms": "Ministry Of Education",
+"off": "University Of Delhi",
+"org": "Delhi University",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Bid For High End Computational Desktop Computers",
+15,
+[
+"Delhi"
+],
+[],
+null
+],
+[
+"Monitor",
+15,
+[
+"Delhi"
+],
+[],
+null
+],
+[
+"Keyboard",
+15,
+[
+"Delhi"
+],
+[],
+null
+],
+[
+"Mouse",
+15,
+[
+"Delhi"
+],
+[],
+null
+],
+[
+"Software",
+15,
+[
+"Delhi"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 75,
+"v": 3
+},
+"GEM/2026/B/8333263": {
+"h": {
+"dept": "Irrigation And Flood Control Department Delhi",
+"ms": "Delhi",
+"off": "Cd-xi/zone-ii",
+"org": "",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+33,
+[
+"Delhi"
+],
+[],
+1
+],
+[
+"Computer Printer (V2)",
+33,
+[
+"Delhi"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-02",
+"src": "manual",
+"total": 66,
 "v": 3
 }
 }
