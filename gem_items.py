@@ -20,6 +20,14 @@ Env:
     GEM_PDF_MAX (default 400)  max PDFs per run
     GEM_PDF_DELAY (default 0.6) seconds between downloads
     GEM_PDF_BUDGET (default 0 = none) stop after this many seconds
+
+Manual PDFs: when GeM answers downloads with a captcha page ("not a PDF"),
+open the bid links in a browser and save the PDFs (Ctrl+S), either into the
+pdfs/ folder (any file name) or simply into Downloads - GeM's own file name,
+GeM-Bidding-*.pdf, is picked up from there (GEM_PDF_DOWNLOADS overrides the
+folder). The next run reads each PDF, matches it to its bid by the
+"Bid Number" printed inside it, and moves it to pdfs/done/.
+pdfs/needed.html lists the open bundled bids that still need a PDF.
 """
 
 import csv
@@ -724,6 +732,92 @@ def wanted(rows, cache):
     return todo
 
 
+PDF_DIR = os.path.join(HERE, "pdfs")
+_BIDNO = re.compile(r"GEM/\d{4}/[A-Z]/\d+")
+
+
+def _downloads_dir():
+    d = os.environ.get("GEM_PDF_DOWNLOADS") or os.path.join(os.path.expanduser("~"), "Downloads")
+    return d if os.path.isdir(d) else None
+
+
+def _manual_candidates():
+    """Any *.pdf in pdfs/, plus GeM bid PDFs ("GeM-Bidding-*.pdf", the name GeM
+    gives them) in the user's Downloads folder, so a browser Ctrl+S is enough."""
+    out = [os.path.join(PDF_DIR, fn) for fn in sorted(os.listdir(PDF_DIR))
+           if fn.lower().endswith(".pdf")]
+    dl = _downloads_dir()
+    if dl:
+        try:
+            out += [os.path.join(dl, fn) for fn in sorted(os.listdir(dl))
+                    if fn.lower().startswith("gem-bidding") and fn.lower().endswith(".pdf")]
+        except OSError:
+            pass
+    return [p for p in out if os.path.isfile(p)]
+
+
+def read_manual_pdfs(cache, rows):
+    """Read bid PDFs the user saved by hand (pdfs/ or Downloads); returns how many were used."""
+    import shutil
+    os.makedirs(os.path.join(PDF_DIR, "done"), exist_ok=True)
+    known = {r["bid_number"] for r in rows}
+    used = 0
+    for path in _manual_candidates():
+        fn = os.path.basename(path)
+        try:
+            data = open(path, "rb").read()
+            if data[:5] != b"%PDF-":
+                raise ValueError("not a PDF file")
+            m = _BIDNO.search(pdf_text(data)[:3000])
+            if not m:
+                raise ValueError("no Bid Number found inside")
+            bn = m.group()
+            res = analyse(data)
+        except Exception as e:  # noqa: BLE001
+            print("  ! manual PDF {}: {}".format(fn, e), flush=True)
+            continue
+        res["on"] = datetime.now(timezone.utc).date().isoformat()
+        res["src"] = "manual"
+        cache["bids"][bn] = res
+        used += 1
+        print("  manual PDF {} -> {}{}".format(fn, bn, "" if bn in known else " (not in bids.csv)"),
+              flush=True)
+        dest = os.path.join(PDF_DIR, "done", bn.replace("/", "_") + ".pdf")
+        try:
+            shutil.move(path, dest)     # Downloads may be on another drive (OneDrive)
+        except OSError:
+            pass
+    if used:
+        save_cache(cache)
+    return used
+
+
+def write_needed(rows, cache):
+    """pdfs/needed.html: open bundled bids whose item quantities are still unknown."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    need = [r for r in rows if str(r.get("is_bundle")) == "1" and r.get("bid_url")
+            and (r.get("bid_end_date") or "9")[:10] >= today
+            and not (cache["bids"].get(r["bid_number"]) or {}).get("ok")]
+    need.sort(key=lambda r: -float(r.get("quantity") or 0))
+    esc = lambda v: (v or "").replace("&", "&amp;").replace("<", "&lt;")
+    trs = "".join('<tr><td><a href="{}" target="_blank">{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'
+                  .format(esc(r["bid_url"]), esc(r["bid_number"]), esc(r.get("quantity")),
+                          esc(r.get("matched_items") or r.get("item")), esc(r.get("department")),
+                          esc((r.get("bid_end_date") or "")[:10])) for r in need)
+    html = ("<!doctype html><meta charset='utf-8'><title>Bid PDFs needed</title>"
+            "<style>body{{font:14px Segoe UI,Arial;margin:24px}}td,th{{border-bottom:1px solid #ddd;padding:6px 10px;text-align:left}}</style>"
+            "<h2>Bundled bids still missing their PDF ({})</h2>"
+            "<p>GeM is blocking automatic downloads. Click a bid number, answer the captcha if asked "
+            "and save the PDF with Ctrl+S &mdash; your <b>Downloads</b> folder is fine (keep GeM's "
+            "file name, GeM-Bidding-&hellip;.pdf), or this <b>pdfs</b> folder with any name. "
+            "The next update run reads them and moves them to pdfs/done. Biggest bids first.</p>"
+            "<table><tr><th>Bid</th><th>Bid total qty</th><th>Items</th><th>Department</th><th>Closes</th></tr>{}</table>"
+            ).format(len(need), trs)
+    with open(os.path.join(PDF_DIR, "needed.html"), "w", encoding="utf8") as f:
+        f.write(html)
+    return len(need)
+
+
 def main():
     try:
         sys.stdout.reconfigure(errors="replace")   # Windows console code pages
@@ -749,11 +843,18 @@ def main():
     budget = float(os.environ.get("GEM_PDF_BUDGET", "0"))
     rows = list(csv.DictReader(open(S.CSV_PATH, newline="", encoding="utf8")))
     cache = load_cache()
+    n_manual = read_manual_pdfs(cache, rows)
+    if n_manual:
+        print("manual PDFs read (pdfs\\ + Downloads): {}".format(n_manual), flush=True)
     todo = wanted(rows, cache)
     print("bids needing a PDF read: {} (this run max {})".format(len(todo), max_n), flush=True)
     t0 = time.time()
-    done = bad = failed = 0
+    done = bad = failed = blocked = 0
     for r in todo[:max_n]:
+        if blocked >= 5:
+            print("  GeM is answering with a captcha page instead of PDFs - stopping downloads. "
+                  "Save PDFs from the browser into Downloads or pdfs\\ (see pdfs\\needed.html).", flush=True)
+            break
         if budget and time.time() - t0 > budget:
             print("  time budget reached", flush=True)
             break
@@ -762,6 +863,7 @@ def main():
             data = fetch_pdf(r["bid_url"])
         except Exception as e:  # noqa: BLE001
             failed += 1
+            blocked = blocked + 1 if "not a PDF" in str(e) else 0
             print("  ! {} download failed: {}".format(bn, e), flush=True)
             time.sleep(delay)
             continue
@@ -770,6 +872,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             res = {"total": None, "items": [], "ok": False, "v": PARSER_VERSION,
                    "h": {}, "hv": HDR_V, "err": str(e)[:200]}
+        blocked = 0
         res["on"] = datetime.now(timezone.utc).date().isoformat()
         cache["bids"][bn] = res
         done += 1
@@ -782,6 +885,8 @@ def main():
             print("  ... {} read".format(done), flush=True)
         time.sleep(delay)
     save_cache(cache)
+    print("bundled open bids still without a PDF: {} (list: pdfs\\needed.html)".format(
+        write_needed(rows, cache)), flush=True)
     print("PDFs read: {}, not reconciled: {}, download failed: {}, left for next run: {}".format(
         done, bad, failed, max(0, len(todo) - done - failed)), flush=True)
 

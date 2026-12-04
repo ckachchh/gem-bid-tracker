@@ -103,6 +103,14 @@ for r in ROWS:
     if pc.get("hv", 0) >= 2:     # AMD in the processor spec: 'Y' / 'N' / 'X' no processor spec in PDF
         o["am"] = gem_items.bid_amd(pc) or "X"
         N_AMD += o["am"] == "Y"
+    if str(r.get("is_bundle")) == "1" and pc.get("ok"):
+        _names = [it[0] for it in pc.get("items", [])]
+        _li = {}
+        for it in pc.get("items", []):   # computer line items only, same name merged
+            if gem_items.item_kind(it[0], _names):
+                _li[it[0]] = _li.get(it[0], 0) + it[1]
+        if _li:
+            o["li"] = [[k, v] for k, v in _li.items()]
     kc = kind_counts(r)
     if kc is not None:
         o["k"] = kc
@@ -497,6 +505,12 @@ function amHtml(r){
   return `<span class="central" title="${NIL_OLD}">&mdash;</span>`;
 }
 
+// matched items with their quantities (Excel "Items" column): bundles from the PDF line items, single bids from GeM's quantity
+function itemsQty(r){
+  if(r.li) return r.li.map(x=>x[0]+' \u00d7'+(+x[1]).toLocaleString());
+  if(!r.n && +r.q) return [r.m+' \u00d7'+(+r.q).toLocaleString()];
+  return null;
+}
 function rowHtml(r){
     const isNew=(r.t||'')===TODAY;
     const isNewToday=(r.a||'')===TODAY;
@@ -654,7 +668,8 @@ function buildXlsx(rows){
     const kc=r.k?r.k.map(v=>v||null):[null,null,null,null,null];
     if(!r.k){const i=KN.indexOf(C2K[r.c]);if(i>=0&&!r.n)kc[i]=+r.q||null;}
     const nz=v=>(v&&!/^(na|n\/a|-)$/i.test(v))?v:'';
-    return [{link:URLP+r.i,text:r.b}, r.f||r.m, types.join(', '), ...kc,
+    const iq=itemsQty(r);
+    return [{link:URLP+r.i,text:r.b}, iq&&r.li?iq.join('; ')+(r.f&&r.li.length<(+r.n||0)?' | full bid: '+r.f:''):(r.f||r.m), types.join(', '), ...kc,
       r.k?cq(r):(r.n?null:(+r.q||null)), +r.q||null, r.n?`Yes (${r.n})`:'No',
       nz(r.y), nz(r.d), r.og||'', r.of||'', sts(r).join(', ')||(r.s?'':'central'),
       yn(r.ra), yn(r.am), {d:r.t}, {d:r.e}, {d:r.a}, (r.e||'')>=TODAY?'Open':'Closed'];
