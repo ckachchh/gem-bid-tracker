@@ -214079,7 +214079,8 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-11-25",
+"on": "2026-12-07",
+"src": "manual",
 "total": 1,
 "v": 3
 },
@@ -227339,6 +227340,173 @@ null
 "on": "2026-12-02",
 "src": "manual",
 "total": 66,
+"v": 3
+},
+"GEM/2026/B/8343914": {
+"h": {
+"dept": "School Education Department Punjab",
+"ms": "Punjab",
+"off": "Department Of School Education - Punjab",
+"org": "E-punjabschool - Management Information System",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Laptop - Notebook",
+4522,
+[
+"Chandigarh"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-07",
+"src": "manual",
+"total": 4522,
+"v": 3
+},
+"GEM/2026/B/8344426": {
+"h": {
+"dept": "Department Of Financial Services",
+"ms": "Ministry Of Finance",
+"off": "Corporateoffice",
+"org": "Indian Bank",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+2450,
+[
+"Tamil Nadu"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-07",
+"src": "manual",
+"total": 2450,
+"v": 3
+},
+"GEM/2026/B/8345666": {
+"h": {
+"dept": "Department Of Defence",
+"ms": "Ministry Of Defence",
+"off": "",
+"org": "Director General Of National Cadet Corps (dgncc)",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Anitivirus",
+5,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"Laptop",
+1,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"AC 2 Ton",
+1,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"AC 1.5 Ton",
+2,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"PVC Penelling",
+2070,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"Aluminun Channels",
+1600,
+[],
+[
+"Kupwara"
+],
+null
+],
+[
+"Ionsulation Dopuble Side",
+400,
+[],
+[
+"Kupwara"
+],
+null
+]
+],
+"ok": true,
+"on": "2026-12-07",
+"src": "manual",
+"total": 4079,
+"v": 3
+},
+"GEM/2026/B/8347341": {
+"h": {
+"dept": "Medical Education And Drugs Department Maharashtra",
+"ms": "Maharashtra",
+"off": "431001",
+"org": "",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Computer Monitor (V2)",
+3,
+[
+"Maharashtra"
+],
+[],
+null
+],
+[
+"Entry And Mid Level Desktop Computer",
+6,
+[
+"Maharashtra"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-07",
+"src": "manual",
+"total": 9,
 "v": 3
 }
 }
