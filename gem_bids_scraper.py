@@ -109,6 +109,9 @@ ITEM_EXCLUDE = [
     r"network\s*laptop", r"\brfid\b", r"staff\s*workstation",
     r"\bproxy\s*server", r"\bprint\s*server", r"\bterminal\s*server",
     r"vpn\s*server", r"\bwlan\b", r"\bqrng\b",
+    # telephone exchanges (2026-12-14): "IPPBX Hot Standby Redundant Server",
+    # "IP PBX", "EPABX", "PABX", "VoIP server" are phone systems, not computers
+    r"pbx\b", r"pabx\b", r"\bvoip\b",
     # services / software / furniture
     r"repair", r"\bamc\b", r"maintenance", r"hiring", r"rental", r"\brent\b",
     r"manpower", r"subscription", r"renewal", r"licen[cs]e", r"\balng\b",

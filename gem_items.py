@@ -607,7 +607,9 @@ def bid_states(entry):
 # --------------------------------------------------------------------------
 
 _NOT_HW = re.compile(r"sql\s*server|windows\s*server|operating\s*system|licen[cs]e|software|"
-                     r"virtual\s*machine|\bcloud\b|\d+\s*x\s*\d+\s*(ft|feet)\b|double\s*box")
+                     r"virtual\s*machine|\bcloud\b|\d+\s*x\s*\d+\s*(ft|feet)\b|double\s*box|"
+                     r"^\s*(extended\s+)?warranty\b|^\s*additional\s+monitors?\b|^\s*(comprehensive\s+)?amc\b|"
+                     r"pbx\b|pabx\b|\bvoip\b")
 
 
 def item_kind(name, siblings=()):
@@ -793,26 +795,50 @@ def read_manual_pdfs(cache, rows):
 
 
 def write_needed(rows, cache):
-    """pdfs/needed.html: open bundled bids whose item quantities are still unknown."""
+    """pdfs/needed.html: open bids whose PDF has not been read yet - bundled bids
+    (item quantities unknown) first, then single-item bids (organisation,
+    office, delivery states, RA and AMD unknown); biggest quantity first."""
     today = datetime.now(timezone.utc).date().isoformat()
-    need = [r for r in rows if str(r.get("is_bundle")) == "1" and r.get("bid_url")
-            and (r.get("bid_end_date") or "9")[:10] >= today
-            and not (cache["bids"].get(r["bid_number"]) or {}).get("ok")]
-    need.sort(key=lambda r: -float(r.get("quantity") or 0))
-    esc = lambda v: (v or "").replace("&", "&amp;").replace("<", "&lt;")
-    trs = "".join('<tr><td><a href="{}" target="_blank">{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'
-                  .format(esc(r["bid_url"]), esc(r["bid_number"]), esc(r.get("quantity")),
-                          esc(r.get("matched_items") or r.get("item")), esc(r.get("department")),
-                          esc((r.get("bid_end_date") or "")[:10])) for r in need)
+
+    def unread(r):
+        c = cache["bids"].get(r["bid_number"]) or {}
+        if str(r.get("is_bundle")) == "1" and not c.get("ok"):
+            return True
+        return (r.get("bid_start_date") or "")[:10] >= HDR_FROM and c.get("hv", 0) < HDR_V
+    need = [r for r in rows if r.get("bid_url") and (r.get("bid_end_date") or "9")[:10] >= today and unread(r)]
+    need.sort(key=lambda r: (str(r.get("is_bundle")) != "1", -float(r.get("quantity") or 0)))
+    esc = lambda v: (v or "").replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+
+    def table(rs, cls):
+        trs = "".join('<tr><td><a class="{}" href="{}" target="_blank">{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'
+                      .format(cls, esc(r["bid_url"]), esc(r["bid_number"]), esc(r.get("quantity")),
+                              esc(r.get("matched_items") or r.get("item")), esc(r.get("department")),
+                              esc((r.get("bid_end_date") or "")[:10])) for r in rs)
+        return ("<table><tr><th>Bid</th><th>Bid total qty</th><th>Items</th><th>Department</th>"
+                "<th>Closes</th></tr>" + trs + "</table>")
+    bun = [r for r in need if str(r.get("is_bundle")) == "1"]
+    sgl = [r for r in need if str(r.get("is_bundle")) != "1"]
     html = ("<!doctype html><meta charset='utf-8'><title>Bid PDFs needed</title>"
-            "<style>body{{font:14px Segoe UI,Arial;margin:24px}}td,th{{border-bottom:1px solid #ddd;padding:6px 10px;text-align:left}}</style>"
-            "<h2>Bundled bids still missing their PDF ({})</h2>"
-            "<p>GeM is blocking automatic downloads. Click a bid number, answer the captcha if asked "
-            "and save the PDF with Ctrl+S &mdash; your <b>Downloads</b> folder is fine (keep GeM's "
-            "file name, GeM-Bidding-&hellip;.pdf), or this <b>pdfs</b> folder with any name. "
-            "The next update run reads them and moves them to pdfs/done. Biggest bids first.</p>"
-            "<table><tr><th>Bid</th><th>Bid total qty</th><th>Items</th><th>Department</th><th>Closes</th></tr>{}</table>"
-            ).format(len(need), trs)
+            "<style>body{font:14px Segoe UI,Arial;margin:24px}td,th{border-bottom:1px solid #ddd;"
+            "padding:6px 10px;text-align:left}a.done{color:#999;text-decoration:line-through}"
+            "button{font:inherit;padding:6px 14px;margin:4px 8px 12px 0;cursor:pointer}</style>"
+            "<h2>Open bids still missing their PDF (" + str(len(need)) + ")</h2>"
+            "<p>GeM answers the tracker's PDF downloads with a &ldquo;are you a human&rdquo; captcha, "
+            "so exact counts need the PDF saved from your browser. Click a bid (or use the buttons), "
+            "answer the captcha if asked and press <b>Ctrl+S</b> &mdash; your <b>Downloads</b> folder is "
+            "fine (keep GeM's file name, GeM-Bidding-&hellip;.pdf). The next update run reads them, "
+            "moves them to pdfs/done and the dashboard shows the exact counts.</p>"
+            "<p>The buttons open the next 10 bids in new tabs &mdash; if only one opens, allow pop-ups "
+            "for this page (icon at the right of the address bar) and click again.</p>"
+            "<h3>1. Bundled bids &mdash; needed for the exact computer counts (" + str(len(bun)) + ")</h3>"
+            "<button onclick=\"nxt('b')\">Open next 10 bundled bids</button>" + table(bun, "b") +
+            "<h3>2. Single-item bids &mdash; count is already exact; the PDF adds organisation, office, "
+            "delivery states, RA and AMD (" + str(len(sgl)) + ")</h3>"
+            "<button onclick=\"nxt('s')\">Open next 10 single-item bids</button>" + table(sgl, "s") +
+            "<script>document.addEventListener('click',e=>{if(e.target.tagName==='A')e.target.classList.add('done')});"
+            "function nxt(c){[...document.querySelectorAll('a.'+c+':not(.done)')].slice(0,10)"
+            ".forEach(a=>{window.open(a.href,'_blank');a.classList.add('done')})}</script>"
+            )
     with open(os.path.join(PDF_DIR, "needed.html"), "w", encoding="utf8") as f:
         f.write(html)
     return len(need)
@@ -885,7 +911,7 @@ def main():
             print("  ... {} read".format(done), flush=True)
         time.sleep(delay)
     save_cache(cache)
-    print("bundled open bids still without a PDF: {} (list: pdfs\\needed.html)".format(
+    print("open bids still without a PDF: {} (list: pdfs\\needed.html)".format(
         write_needed(rows, cache)), flush=True)
     print("PDFs read: {}, not reconciled: {}, download failed: {}, left for next run: {}".format(
         done, bad, failed, max(0, len(todo) - done - failed)), flush=True)

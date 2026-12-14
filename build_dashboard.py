@@ -100,6 +100,8 @@ for r in ROWS:
     if _h.get("ra"):
         o["ra"] = _h["ra"]       # 'Y' / 'N': bid may go to reverse auction
         N_HDR += 1
+    if pc.get("hv", 0) < 2 and (r.get("bid_start_date") or "")[:10] >= gem_items.HDR_FROM:
+        o["pw"] = 1              # PDF not read yet (GeM captcha) - buyer/office/RA/AMD unknown for now
     if pc.get("hv", 0) >= 2:     # AMD in the processor spec: 'Y' / 'N' / 'X' no processor spec in PDF
         o["am"] = gem_items.bid_amd(pc) or "X"
         N_AMD += o["am"] == "Y"
@@ -188,30 +190,32 @@ input[type=search]{flex:1;min-width:220px}
 .chip{padding:6px 12px;border:1px solid #d6dae0;background:#fff;border-radius:99px;
  font-size:12.5px;cursor:pointer;user-select:none}
 .chip.on{background:#1a1d21;color:#fff;border-color:#1a1d21}
-table{width:100%;min-width:1530px;border-collapse:separate;border-spacing:0;background:#fff}
-/* the table scrolls inside its own box, so the sideways slider stays on screen
-   even when a long month is expanded; a second slider sits above the table */
-.tscroll{overflow:auto;max-height:calc(100vh - 90px);border:1px solid #e3e6ea;border-radius:10px}
-.hbar{overflow-x:auto;overflow-y:hidden;margin:0 0 6px;border-radius:6px;background:#f0f2f4}
-.hbar>div{height:1px}
-.hnote{font-size:11.5px;color:#6b7280;margin:0 0 4px}
-.tscroll::-webkit-scrollbar,.hbar::-webkit-scrollbar{height:14px;width:12px}
-.tscroll::-webkit-scrollbar-thumb,.hbar::-webkit-scrollbar-thumb{background:#9aa3ad;border-radius:7px;
- border:3px solid #f0f2f4}
-.tscroll::-webkit-scrollbar-thumb:hover,.hbar::-webkit-scrollbar-thumb:hover{background:#6b7280}
-.tscroll::-webkit-scrollbar-track,.hbar::-webkit-scrollbar-track{background:#f0f2f4}
+/* the 9 columns fit the page width (text wraps); the table box scrolls only
+   vertically so the header row stays visible in a long expanded month */
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
+.tscroll{overflow-y:auto;overflow-x:auto;max-height:calc(100vh - 90px);border:1px solid #e3e6ea;border-radius:10px}
+.tscroll::-webkit-scrollbar{width:12px}
+.tscroll::-webkit-scrollbar-thumb{background:#9aa3ad;border-radius:7px;border:3px solid #f0f2f4}
+.tscroll::-webkit-scrollbar-thumb:hover{background:#6b7280}
+.tscroll::-webkit-scrollbar-track{background:#f0f2f4}
 th{background:#f0f2f4;text-align:left;font-size:11px;text-transform:uppercase;
- letter-spacing:.04em;color:#525a63;padding:10px 8px;cursor:pointer;white-space:nowrap;
+ letter-spacing:.03em;color:#525a63;padding:10px 6px;cursor:pointer;
  position:sticky;top:0;z-index:2}
 th:hover{background:#e7eaed}
-/* bid number column and month labels stay put while sliding sideways */
-th:first-child{left:0;z-index:3}
-tbody tr:not(.mrow):not(.more) td:first-child{position:sticky;left:0;z-index:1;background:#fff;
- box-shadow:1px 0 0 #e3e6ea;min-width:230px;max-width:300px}
-tbody tr:not(.mrow):not(.more):hover td:first-child{background:#fafbfc}
-.mlab{position:sticky;left:12px;display:inline-block}
-td{padding:10px 8px;border-top:1px solid #eef0f2;vertical-align:top}
-td.buyer{font-size:12px;color:#374151;min-width:90px;max-width:190px}
+tbody tr:not(.mrow):not(.more) td:first-child{min-width:140px;max-width:250px}
+td{padding:10px 6px;border-top:1px solid #eef0f2;vertical-align:top}
+td.buyer{font-size:12px;color:#374151;max-width:200px;overflow-wrap:anywhere}
+td.dt{font-size:12.5px}
+td.dt .d{white-space:nowrap}
+td.dt .new{display:inline-block;margin:3px 0 0}
+/* smaller laptop screens / browser zoom: tighten further so all 9 columns still fit */
+@media (max-width:1150px){
+ .wrap{padding:20px 12px 40px}
+ th{padding:8px 4px;font-size:10.5px;letter-spacing:.02em}
+ td{padding:8px 4px;font-size:12.5px}
+ td.buyer,td.dt,.matched{font-size:11.5px}
+ .tag,.st{padding:2px 6px;font-size:11px}
+}
 td.nil{color:#b0b7bf}
 tr:hover td{background:#fafbfc}
 a{color:#1d4ed8;text-decoration:none}
@@ -230,8 +234,8 @@ a:hover{text-decoration:underline}
 .kinds .c-AIO{border-left-color:#8a55c7}.kinds .c-Workstation{border-left-color:#1b8f84}
 .kinds .c-Server{border-left-color:#d4732c}
 .knote{color:#6b7280;font-size:12px;margin:0 2px 20px}
-.brk{font-size:11.5px;color:#525a63;font-weight:400;white-space:nowrap}
-.pdf{font-size:11px;color:#6b7280;font-weight:400;white-space:nowrap}
+.brk{font-size:11.5px;color:#525a63;font-weight:400}
+.pdf{font-size:11px;color:#6b7280;font-weight:400}
 .qty{font-variant-numeric:tabular-nums;font-weight:600}
 .dept{font-size:12.5px}
 .min{color:#6b7280;font-size:11.5px}
@@ -246,6 +250,7 @@ a:hover{text-decoration:underline}
 .approx{color:#b45309;font-weight:700;margin-left:2px;cursor:help}
 .st{display:inline-block;background:#eef2f6;color:#334155;padding:2px 8px;border-radius:10px;font-size:11.5px;white-space:nowrap}
 .central{color:#9aa3ad;font-size:11.5px;font-style:italic;cursor:help}
+.pw{color:#b45309;font-size:11.5px;font-style:italic;cursor:help;white-space:nowrap}
 .mrow td{background:#f0f2f4;cursor:pointer;padding:10px 12px;font-size:13.5px;
  border-top:1px solid #dfe3e8;user-select:none}
 .mrow:hover td{background:#e7eaed}
@@ -320,32 +325,15 @@ a:hover{text-decoration:underline}
    <option value="single">Single-product only</option>
    <option value="bundle">Bundled only</option>
   </select>
-  <select id="ra" title="&lsquo;Bid to RA enabled&rsquo; from the bid PDF (read for bids from November 2026 on)">
-   <option value="all">Bid to RA: any</option>
-   <option value="Y">Bid to RA: Yes</option>
-   <option value="N">Bid to RA: No</option>
-  </select>
-  <select id="amd" title="Is AMD mentioned in the processor rows of the bid PDF&rsquo;s technical specification? (bids from November 2026 on)">
-   <option value="all">AMD: any</option>
-   <option value="Y">AMD mentioned</option>
-   <option value="N">AMD not mentioned</option>
-   <option value="X">No processor spec in PDF</option>
-  </select>
   <button class="xbtn" id="xlsx" title="Download every bid matching the current filters (all months, expanded or not) as an Excel file">&#11015; Export to Excel</button>
  </div>
- <div class="hnote" id="hnote">Drag the slider (or Shift + mouse wheel) to see all columns &rarr;</div>
- <div class="hbar" id="hbar"><div id="hbarIn"></div></div>
  <div class="tscroll" id="tscroll"><table id="tbl"><thead><tr>
   <th data-k="b">Bid Number</th>
   <th data-k="c">Type</th>
   <th data-k="y">Ministry / State</th>
   <th data-k="d">Department</th>
-  <th data-k="og">Organisation</th>
-  <th data-k="of">Office</th>
   <th data-k="s">Delivery State</th>
   <th data-k="q">Computers</th>
-  <th data-k="ra" title="Bid to RA enabled (from the bid PDF)">Bid to RA</th>
-  <th data-k="am" title="AMD mentioned in the processor rows of the technical specification (from the bid PDF)">AMD</th>
   <th data-k="t">Bid Start Date</th>
   <th data-k="e">Closes</th>
   <th data-k="a">Added</th>
@@ -368,14 +356,9 @@ a:hover{text-decoration:underline}
  <b>Delivery State</b> (green) is where the goods are delivered &mdash; read from the consignee addresses in the bid PDF, so
  one bid can list several states. Where the PDF has not been read yet the state (grey) is guessed from the buyer&rsquo;s
  department name, and <i>central</i> means a national body such as Military Affairs or Indian Railways.
- <b>Ministry / State</b> and <b>Department</b> are GeM&rsquo;s buyer fields. For bids from November 2026 on,
- <b>Organisation</b>, <b>Office</b> and <b>Bid to RA</b> are read from the bid PDF (&mdash; for older bids):
- <span class="ra ra-Y">Yes</span> means the price round may go to a reverse auction after technical evaluation,
- <span class="ra ra-N">No</span> means it will not. GeM masks many office names, and those show &mdash;.
- <b>AMD</b> says whether AMD is mentioned in the processor rows (&ldquo;Processor Number&rdquo; etc.) of the
- bid PDF&rsquo;s technical specification; &mdash; means the PDF has no processor row (often the spec is a separate
- buyer document).
- Click any column heading to sort; on a narrow screen the table scrolls sideways.</p>
+ <b>Ministry / State</b> and <b>Department</b> are GeM&rsquo;s buyer fields.
+ Organisation, Office, Bid to RA and AMD (read from the bid PDF, bids from November 2026 on) are in the Excel export.
+ Click any column heading to sort.</p>
 </div>
 </div>
 <script>
@@ -401,12 +384,6 @@ document.querySelectorAll('.chip').forEach(c=>{
 document.getElementById('q').oninput=render;
 document.getElementById('range').onchange=render;
 document.getElementById('bundle').onchange=render;
-const raSel=document.getElementById('ra');
-raSel.value=localStorage.getItem('gem_ra')||'all';
-raSel.onchange=()=>{localStorage.setItem('gem_ra',raSel.value);render();};
-const amSel=document.getElementById('amd');
-amSel.value=localStorage.getItem('gem_amd')||'all';
-amSel.onchange=()=>{localStorage.setItem('gem_amd',amSel.value);render();};
 document.getElementById('status').onchange=()=>{openMonths=null;render();};
 const mq=document.getElementById('minq');
 mq.value=localStorage.getItem('gem_minq')||'5';
@@ -428,7 +405,6 @@ function filtered(ignoreStatus){
   const minq=+document.getElementById('minq').value||0;
   const soon=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
   const stVal=document.getElementById('state').value;
-  const raVal=raSel.value, amVal=amSel.value;
   const days = addedOnly ? 0 : +rangeVal;
   let cut=null;
   if(days){const d=new Date();d.setDate(d.getDate()-(days-1));cut=d.toISOString().slice(0,10);}
@@ -444,8 +420,6 @@ function filtered(ignoreStatus){
     if(!ignoreStatus && stat==='closing' && !((r.e||'') >= TODAY && (r.e||'') <= soon)) return false;
     if(bundleVal==='single' && r.n) return false;
     if(bundleVal==='bundle' && !r.n) return false;
-    if(raVal!=='all' && r.ra!==raVal) return false;
-    if(amVal!=='all' && r.am!==amVal) return false;
     if(addedOnly && (r.a||'')!==TODAY) return false;
     if(cut && (r.t||'') < cut) return false;
     if(q && !((r.b+' '+r.d+' '+r.y+' '+r.m+' '+(r.og||'')+' '+(r.of||'')+' '+sts(r).join(' ')).toLowerCase().includes(q))) return false;
@@ -456,17 +430,6 @@ function filtered(ignoreStatus){
     return String(x).localeCompare(String(y))*sortDir;
   });
 }
-// top slider mirrors the table box's sideways scroll; hidden when everything fits
-const hbar=document.getElementById('hbar'), tsc=document.getElementById('tscroll');
-hbar.onscroll=()=>{if(tsc.scrollLeft!==hbar.scrollLeft) tsc.scrollLeft=hbar.scrollLeft;};
-tsc.onscroll=()=>{if(hbar.scrollLeft!==tsc.scrollLeft) hbar.scrollLeft=tsc.scrollLeft;};
-function syncBar(){
-  const w=document.getElementById('tbl').scrollWidth, fits = w <= tsc.clientWidth + 1;
-  document.getElementById('hbarIn').style.width = w + 'px';
-  hbar.style.display = fits ? 'none' : '';
-  document.getElementById('hnote').style.display = fits ? 'none' : '';
-}
-window.addEventListener('resize', syncBar);
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 const MONTHNAMES=['January','February','March','April','May','June','July',
   'August','September','October','November','December'];
@@ -487,22 +450,11 @@ function stateHtml(r){
             :'<span class="central" title="Central / national body and the bid PDF has not been read yet">central</span>';
 }
 
-// one buyer-field cell; organisation/office/RA come from the bid PDF (bids from Nov 2026 on)
-const NIL_PDF='Not in the bid PDF (masked or N/a)', NIL_OLD='Not read - only bids from November 2026 on';
-function cell(v, fromPdf, r){
+const NIL_PW='The bid PDF has not been read yet: GeM showed a captcha instead of the PDF. Open the bid, save the PDF (Ctrl+S) into Downloads and the next update fills this in (list: pdfs folder, needed.html).';
+// one GeM buyer-field cell (Ministry / State, Department)
+function cell(v){
   if(v && !/^(na|n\/a|-)$/i.test(v)) return `<td class="buyer">${esc(v)}</td>`;
-  return `<td class="buyer nil" title="${fromPdf ? (r.ra ? NIL_PDF : NIL_OLD) : 'Not given'}">&mdash;</td>`;
-}
-function raHtml(r){
-  if(r.ra==='Y') return '<span class="ra ra-Y" title="Bid to RA enabled: Yes - after technical evaluation the price round goes to a reverse auction">Yes</span>';
-  if(r.ra==='N') return '<span class="ra ra-N" title="Bid to RA enabled: No - prices are fixed by the sealed bids">No</span>';
-  return `<span class="central" title="${NIL_OLD}">&mdash;</span>`;
-}
-function amHtml(r){
-  if(r.am==='Y') return '<span class="ra am-Y" title="AMD is mentioned in the processor rows of the technical specification">Yes</span>';
-  if(r.am==='N') return '<span class="ra ra-N" title="The processor rows of the technical specification do not mention AMD">No</span>';
-  if(r.am==='X') return '<span class="central" title="No processor row in the bid PDF (spec is a separate buyer document, or not a computer item)">&mdash;</span>';
-  return `<span class="central" title="${NIL_OLD}">&mdash;</span>`;
+  return `<td class="buyer nil" title="Not given">&mdash;</td>`;
 }
 
 // matched items with their quantities (Excel "Items" column): bundles from the PDF line items, single bids from GeM's quantity
@@ -510,6 +462,12 @@ function itemsQty(r){
   if(r.li) return r.li.map(x=>x[0]+' \u00d7'+(+x[1]).toLocaleString());
   if(!r.n && +r.q) return [r.m+' \u00d7'+(+r.q).toLocaleString()];
   return null;
+}
+// compact date for the table: 2026-12-15 -> 15-Dec-26 (full value in the tooltip; sorting uses the raw value)
+function fd(s){
+  const m=/^(\\d{4})-(\\d\\d)-(\\d\\d)/.exec(s||'');
+  if(!m) return esc(s);
+  return `<span class="d" title="${esc(s)}">${m[3]}-${MONTHNAMES[+m[2]-1].slice(0,3)}-${m[1].slice(2)}</span>`;
 }
 function rowHtml(r){
     const isNew=(r.t||'')===TODAY;
@@ -527,21 +485,21 @@ function rowHtml(r){
       qtyHtml = `${tot.toLocaleString()}${brk}${pdf}`;
     } else {
       typeHtml = `<span class="tag ${kcls(C2K[r.c]||r.c)}">${esc(C2K[r.c]||r.c)}</span>`;
-      qtyHtml = `${esc(r.q)}<span class="approx" title="Bid-wide total across all line items - the bid PDF has not been read yet, so the computer count is not known">*</span>`;
+      qtyHtml = r.n
+        ? `${esc(r.q)}<span class="approx" title="Bid-wide total across all line items - the bid PDF has not been read yet, so the computer count is not known">*</span>`
+        : esc(r.q);
     }
     return `<tr>
       <td><a href="${URLP}${esc(r.i)}" target="_blank" rel="noopener">${esc(r.b)}</a>${isNew?'<span class="new">new</span>':''}
 <div class="matched">${esc(r.m)}</div>
           ${r.n?`<div class="bundle" title="Full bid contents: ${esc(r.f||r.m)}">bundled bid &middot; ${esc(r.n)} line items</div>`:''}</td>
       <td>${typeHtml}</td>
-      ${cell(r.y,false,r)}${cell(r.d,false,r)}${cell(r.og,true,r)}${cell(r.of,true,r)}
+      ${cell(r.y)}${cell(r.d)}
       <td>${stateHtml(r)}</td>
       <td class="qty">${qtyHtml}</td>
-      <td>${raHtml(r)}</td>
-      <td>${amHtml(r)}</td>
-      <td>${esc(r.t)}</td>
-      <td>${esc(r.e)}</td>
-      <td>${esc(r.a)}${isNewToday?'<span class="new">new</span>':''}</td></tr>`;
+      <td class="dt">${fd(r.t)}</td>
+      <td class="dt">${fd(r.e)}</td>
+      <td class="dt">${fd(r.a)}${isNewToday?'<span class="new">new</span>':''}</td></tr>`;
 }
 
 // how many bids the status filter hides (closed bids / earlier months)
@@ -550,7 +508,7 @@ function moreHtml(shown){
   const all=filtered(true), n=all.length-shown;
   if(n<=0) return '';
   const mos=new Set(all.filter(r=>(r.e||'')<TODAY).map(r=>r.mo)).size;
-  return `<tr class="more"><td colspan="13">${n.toLocaleString()} closed bid${n>1?'s':''} matching the other filters
+  return `<tr class="more"><td colspan="9">${n.toLocaleString()} closed bid${n>1?'s':''} matching the other filters
     (${mos} month${mos>1?'s':''}) ${n>1?'are':'is'} hidden &mdash; <a href="#" id="showClosed">include closed bids</a></td></tr>`;
 }
 
@@ -566,14 +524,13 @@ function render(){
     const isOpen=openMonths.includes(k);
     const qty=g.reduce((s,r)=>s+(r.k?cq(r):0),0);
     const unread=g.filter(r=>!r.k).length;
-    const head=`<tr class="mrow" data-mo="${esc(k)}"><td colspan="13"><span class="mlab">
+    const head=`<tr class="mrow" data-mo="${esc(k)}"><td colspan="9"><span class="mlab">
         <span class="caret">${isOpen?'&#9662;':'&#9656;'}</span>
         <b>${esc(monthLabel(k))}</b>
         <span class="mcount">${g.length} bid${g.length>1?'s':''} &middot; ${qty.toLocaleString()} computers${unread?` + ${unread} unread bundle${unread>1?'s':''}`:''}</span>
       </span></td></tr>`;
     return head + (isOpen ? g.map(rowHtml).join('') : '');
   }).join('') + moreHtml(rows.length);
-  syncBar();
   const sc=document.getElementById('showClosed');
   if(sc) sc.onclick=e=>{e.preventDefault();const st=document.getElementById('status');st.value='all';st.onchange();};
   document.querySelectorAll('.mrow').forEach(tr=>{
@@ -654,7 +611,7 @@ function filterSummary(n){
     ['Search',q||'(none)'],
     ['Type',cat==='all'?'All':cat],
     ['Bid start',t('range')],['State',t('state')],['Quantity',t('minq')],['Status',t('status')],
-    ['Bundles',t('bundle')],['Bid to RA',t('ra')],['AMD',t('amd')],[],
+    ['Bundles',t('bundle')],[],
     ['Source','https://bidplus.gem.gov.in/all-bids'],
     ['Note','Organisation, Office, Bid to RA and AMD are read from the bid PDF for bids from November 2026 on.']];
 }
