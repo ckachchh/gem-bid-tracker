@@ -190,26 +190,13 @@ a:hover{text-decoration:underline}
   <th data-k="a">Added</th>
  </tr></thead><tbody id="tb"></tbody></table></div>
  <div class="empty" id="empty" style="display:none">No bids match these filters.</div>
- <p class="note"><b>Reading this table.</b> The line under each bid number shows only the
- items that matched your categories &mdash; not the full bid contents. A <b>bundled bid</b> badge
- means GeM packaged several products into one tender; hover it to see everything included.
- <b>Computers</b> is the exact number of desktops, laptops, all-in-ones, workstations and servers in
- the bid. For single-product bids that is GeM&rsquo;s quantity. For bundled bids GeM only publishes
- a bid-wide total covering every line item (printers, UPS, furniture&hellip;), so the tracker reads
- the item list from the bid PDF and counts only the computers; the bid-wide total is shown
- underneath. A bundled bid whose PDF has not been read yet shows the bid-wide total with an
- asterisk<span class="approx">*</span> and is left out of the per-type totals. The quantity filter
- and the type chips use these computer counts, so a bundle that turns out to contain no computers
- drops out of the default 5+ view. &ldquo;Bid Start Date&rdquo; is when bidding opens, not the document
- publication date. Reverse auctions are excluded &mdash; only open tenders are listed. Bids are grouped by month &mdash; click a month to expand or collapse it. The view defaults to <b>open bids of 5+ units</b> &mdash; single-unit tenders are hidden by default. Use the quantity and status filters to widen it. The page holds the whole history
- (9,242 bids, also in <a href="bids.csv">bids.csv</a>): choose <b>Include closed</b> to see closed bids and
- earlier months, or click a month in the monthly chart.
- <b>Delivery State</b> (green) is where the goods are delivered &mdash; read from the consignee addresses in the bid PDF, so
- one bid can list several states. Where the PDF has not been read yet the state (grey) is guessed from the buyer&rsquo;s
- department name, and <i>central</i> means a national body such as Military Affairs or Indian Railways.
- <b>Ministry / State</b> and <b>Department</b> are GeM&rsquo;s buyer fields.
- Organisation, Office, Bid to RA and AMD (read from the bid PDF, bids from November 2026 on) are in the Excel export.
- Click any column heading to sort.</p>
+ <p class="note"><b>Computers</b> counts only desktops, laptops, all-in-ones, workstations and servers.
+ For bundled bids these are read from the bid PDF; an asterisk<span class="approx">*</span> means the PDF
+ is not read yet and the bid-wide total is shown. <b>Bid Start Date</b> is when bidding opens.
+ <b>Delivery State</b> comes from the bid PDF; grey means guessed from the buyer&rsquo;s department
+ (<i>central</i> = a national body). Default view is open bids of 5+ units &mdash; use the filters or
+ <b>Include closed</b> to see more (9,242 bids in all, also in <a href="bids.csv">bids.csv</a>).
+ Organisation, Office, Bid to RA and AMD are in the Excel export.</p>
 </div>
 </div>
 <script>
