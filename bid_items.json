@@ -32968,6 +32968,22 @@ null
 "total": 1,
 "v": 3
 },
+"GEM/2026/B/8017339": {
+"h": {
+"dept": "",
+"ms": "",
+"off": "",
+"org": "",
+"ra": ""
+},
+"hv": 2,
+"items": [],
+"ok": false,
+"on": "2026-12-14",
+"src": "manual",
+"total": null,
+"v": 3
+},
 "GEM/2026/B/8017387": {
 "items": [
 [
@@ -214079,7 +214095,7 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-12-07",
+"on": "2026-12-14",
 "src": "manual",
 "total": 1,
 "v": 3
@@ -227363,7 +227379,7 @@ null
 ]
 ],
 "ok": true,
-"on": "2026-12-07",
+"on": "2026-12-14",
 "src": "manual",
 "total": 4522,
 "v": 3
@@ -227507,6 +227523,67 @@ null
 "on": "2026-12-07",
 "src": "manual",
 "total": 9,
+"v": 3
+},
+"GEM/2026/B/8353980": {
+"h": {
+"dept": "Banking Sector",
+"ms": "Ministry Of Finance",
+"off": "West Zone",
+"org": "Bank Of Baroda",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Laptop - Notebook",
+30,
+[
+"Maharashtra"
+],
+[],
+1
+],
+[
+"Entry And Mid Level Desktop Computer",
+30,
+[
+"Maharashtra"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-14",
+"src": "manual",
+"total": 60,
+"v": 3
+},
+"GEM/2026/B/8356410": {
+"h": {
+"dept": "Department Of Financial Services",
+"ms": "Ministry Of Finance",
+"off": "Sbi Amaravati Lho",
+"org": "State Bank Of India (sbi)",
+"ra": "N"
+},
+"hv": 2,
+"items": [
+[
+"Entry And Mid Level Desktop Computer",
+1460,
+[
+"Telangana"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-14",
+"src": "manual",
+"total": 1460,
 "v": 3
 }
 }
