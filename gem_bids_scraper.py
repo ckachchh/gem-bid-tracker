@@ -209,6 +209,9 @@ BLOCKLIST = {
     "GEM/2026/B/8178755",   # office chairs/furniture, matched "Workstation"
     "GEM/2026/B/8185697",   # agri supplies, matched "Desktop Plastic tray"
     "GEM/2026/B/8160690",   # banking "Workstation Node" system bundle
+    "GEM/2026/B/8377674",   # Uttarakhand street-light CCMS (cables, clamps, panels), matched "Server"
+    "GEM/2026/B/8391054",   # Karnataka RDPR office furniture/printer bundle with AIO PCs (user request)
+    "GEM/2026/B/8392998",   # AAI FIDS displays/racks bundle, matched "FIDS Workstation"
 }
 
 
