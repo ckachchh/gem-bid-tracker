@@ -35482,6 +35482,77 @@ null
 "total": 22,
 "v": 3
 },
+"GEM/2026/B/8028788": {
+"h": {
+"dept": "School Education Department Chhattisgarh",
+"ms": "Chhattisgarh",
+"off": "Samagra Shiksha",
+"org": "",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Language Lab License With Educational Content",
+1050,
+[
+"Chhattisgarh"
+],
+[],
+null
+],
+[
+"Entry And Mid Level Desktop Computer",
+700,
+[
+"Chhattisgarh"
+],
+[],
+1
+],
+[
+"Interactive Panels With CPU",
+350,
+[
+"Chhattisgarh"
+],
+[],
+null
+],
+[
+"Computer Table (V3)",
+700,
+[
+"Chhattisgarh"
+],
+[],
+null
+],
+[
+"Chair For General Purpose",
+700,
+[
+"Chhattisgarh"
+],
+[],
+null
+],
+[
+"Line Interactive UPS With AVR (V2)",
+700,
+[
+"Chhattisgarh"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-18",
+"src": "manual",
+"total": 4200,
+"v": 3
+},
 "GEM/2026/B/8028966": {
 "items": [
 [
@@ -39054,6 +39125,34 @@ null
 "Tamil Nadu"
 ],
 "total": 1,
+"v": 3
+},
+"GEM/2026/B/8043525": {
+"h": {
+"dept": "Indian Oil Corporation Limited",
+"ms": "Ministry Of Petroleum And Natural Gas",
+"off": "Iocl Marketing Sro Rcc",
+"org": "Marketing Division",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Bidder Checklist - 1789554916.xlsx All In One PC (V2)",
+620,
+[
+"Karnataka",
+"Kerala",
+"Tamil Nadu"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-18",
+"src": "manual",
+"total": 620,
 "v": 3
 },
 "GEM/2026/B/8043529": {
@@ -227584,6 +227683,32 @@ null
 "on": "2026-12-14",
 "src": "manual",
 "total": 1460,
+"v": 3
+},
+"GEM/2026/B/8381549": {
+"h": {
+"dept": "Indian Oil Corporation Limited",
+"ms": "Ministry Of Petroleum And Natural Gas",
+"off": "Eastern Regional Office",
+"org": "Marketing Division",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"All In One Personal Computers",
+563,
+[
+"West Bengal"
+],
+[],
+1
+]
+],
+"ok": true,
+"on": "2026-12-18",
+"src": "manual",
+"total": 563,
 "v": 3
 }
 }
