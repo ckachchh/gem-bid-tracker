@@ -141,6 +141,8 @@ ITEM_EXCLUDE = [
     # it, and "Server with server rack" is kept (the server is the item).
     r"^(?!.*\bserver\s+with\b).*\brack\s*(\(v\d+\))?\s*$",
     r"rack\s*(cabinet|enclosure)", r"smart\s*(server\s*)?rack", r"network\s*rack",
+    # GeM's listing sometimes cuts the name to "Server or Network R" (2026-12-18)
+    r"\bserver\s+or\s+netw",
     # office furniture sold as "workstation" (desks / cubicles)
     r"\bl[\s-]*shaped?\b", r"\blinear\s*work", r"curvilinear", r"desking",
     r"cubic(al|le)", r"open\s*type\s*work", r"executive\s*work",
