@@ -14,9 +14,13 @@ Pure standard library: includes a small PDF text extractor that handles the
 wkhtmltopdf/Qt PDFs GeM generates (Flate streams, Identity-H CID fonts with
 ToUnicode maps). Not a general PDF reader.
 
-    python gem_items.py            # fetch PDFs for bundles not yet cached
+    python gem_items.py            # read PDFs saved by hand (no downloads)
     python gem_items.py --test FILE.pdf   # print extracted text + items
 Env:
+    GEM_PDF_AUTO (default 0)   1 = also download PDFs from GeM. Off since
+                               18-Dec-2026: GeM answers every scripted
+                               download with a captcha page, so trying only
+                               wasted ~1-2 minutes per run.
     GEM_PDF_MAX (default 400)  max PDFs per run
     GEM_PDF_DELAY (default 0.6) seconds between downloads
     GEM_PDF_BUDGET (default 0 = none) stop after this many seconds
@@ -873,6 +877,13 @@ def main():
     if n_manual:
         print("manual PDFs read (pdfs\\ + Downloads): {}".format(n_manual), flush=True)
     todo = wanted(rows, cache)
+    if os.environ.get("GEM_PDF_AUTO", "0") != "1":
+        # automatic downloads are off (GeM captcha) - only hand-saved PDFs are read
+        print("bids needing a PDF read: {} (automatic download off - save PDFs by hand, "
+              "see pdfs\\needed.html)".format(len(todo)), flush=True)
+        save_cache(cache)
+        print("open bids still without a PDF: {}".format(write_needed(rows, cache)), flush=True)
+        return
     print("bids needing a PDF read: {} (this run max {})".format(len(todo), max_n), flush=True)
     t0 = time.time()
     done = bad = failed = blocked = 0

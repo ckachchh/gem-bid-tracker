@@ -28,7 +28,7 @@ Dashboard URL: `https://<username>.github.io/<repo>/`
 
 ## What runs each day
 
-`update.bat` scrapes GeM, reads the PDFs of new bundled bids (`gem_items.py`),
+`update.bat` scrapes GeM, reads any bid PDFs you saved by hand (`gem_items.py`),
 rebuilds `docs/index.html`, and pushes. If the build
 fails it does not push, so a broken run leaves the last good dashboard up.
 Output is appended to `update.log`.
@@ -59,7 +59,7 @@ Output is appended to `update.log`.
   office) and the Excel export still use these fields.
 - **AMD** (same bids) says whether AMD is mentioned in the processor rows
 - **Per-item quantities (Excel only)**: the Excel "Items" column lists each matched computer item with its own quantity, e.g. "High End Desktop Computer ×214; Entry And Mid Level Desktop Computer ×182; All In One PC (V2) ×4" (bundles: bid-PDF line items, slim key `li`; singles: GeM quantity). On the dashboard the line under the bid number shows item names only (user preference, 01-Dec-2026); the per-type split is in the Computers column.
-- **Manual PDFs (captcha fallback)**: since 01-Dec-2026 GeM sometimes answers scripted PDF downloads with a "are you human" captcha page (log: `download failed: not a PDF`). After 5 such answers in a row `gem_items.py` stops trying for that run. Open the bid links in a browser and press Ctrl+S: saving into your normal Downloads folder is enough (keep GeM's file name `GeM-Bidding-*.pdf`; set `GEM_PDF_DOWNLOADS` if your Downloads folder is elsewhere), or save into `pdfs\` with any file name. The next `update.bat` run (scheduled or manual) picks them up: each PDF is matched to its bid by the Bid Number printed inside it, read, and moved to `pdfs\done\`. `pdfs\needed.html` (rewritten every run) lists every open bid whose PDF is still unread: bundled bids first (the PDF gives their computer counts), then single-item bids (the PDF gives organisation, office, delivery states, RA and AMD), biggest first. On the dashboard an unread bundled bid shows the bid-wide total with an asterisk. `pdfs/` is git-ignored.
+- **Manual PDFs (captcha fallback)**: since 01-Dec-2026 GeM answers every scripted PDF download with an "are you human" captcha page, so since 18-Dec-2026 `gem_items.py` no longer downloads PDFs at all (saves 1-2 minutes per run; set `GEM_PDF_AUTO=1` to try again if GeM lifts the block). Data already read from PDFs stays on the dashboard. Open the bid links in a browser and press Ctrl+S: saving into your normal Downloads folder is enough (keep GeM's file name `GeM-Bidding-*.pdf`; set `GEM_PDF_DOWNLOADS` if your Downloads folder is elsewhere), or save into `pdfs\` with any file name. The next `update.bat` run (scheduled or manual) picks them up: each PDF is matched to its bid by the Bid Number printed inside it, read, and moved to `pdfs\done\`. `pdfs\needed.html` (rewritten every run) lists every open bid whose PDF is still unread: bundled bids first (the PDF gives their computer counts), then single-item bids (the PDF gives organisation, office, delivery states, RA and AMD), biggest first. On the dashboard an unread bundled bid shows the bid-wide total with an asterisk. `pdfs/` is git-ignored.
 - **Export to Excel** (button beside the filters) downloads every bid matching the current filters and sort — all months, whether expanded or not — as `GeM_bids_YYYY-MM-DD.xlsx`: one "Bids" sheet (22 columns, clickable bid numbers, frozen header, auto-filter) plus a "Filters" sheet recording what was selected. Built in-browser, no library.
   ("Processor Number", "Base/Higher Processor Number", or a buyer-added
   "Processor" row under "Additional Specification Parameters") of each item's
@@ -88,7 +88,7 @@ has twice removed genuine bids here.
 
 ```
 python gem_bids_scraper.py          # all search terms
-python gem_items.py                 # read PDFs of new bundled bids -> bid_items.json
+python gem_items.py                 # read hand-saved PDFs -> bid_items.json
 python gem_items.py --test X.pdf    # show the items/counts found in one bid PDF
 python build_dashboard.py           # writes dashboard.html
 ```

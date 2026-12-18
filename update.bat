@@ -27,9 +27,10 @@ echo using: %PY% >> update.log
 %PY% gem_bids_scraper.py "server" "all in one pc" >> update.log 2>&1
 %PY% gem_bids_scraper.py "workstation"            >> update.log 2>&1
 
-REM Read the bid PDF of each new bundled bid (e.g. "Desktop, Printer, UPS") to
-REM get exact desktop/laptop/AIO/workstation/server counts -> bid_items.json.
-REM Only bids not read before are downloaded. A failure here never stops the run.
+REM Read bid PDFs you saved by hand (Downloads\GeM-Bidding-*.pdf or pdfs\) for
+REM exact computer counts -> bid_items.json, and rewrite pdfs\needed.html.
+REM Automatic PDF download is OFF (GeM captcha); set GEM_PDF_AUTO=1 to retry it.
+REM Takes about a second. A failure here never stops the run.
 %PY% gem_items.py >> update.log 2>&1
 
 REM Move bids closed >90 days ago into bids-archive.csv so bids.csv does
