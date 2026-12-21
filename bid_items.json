@@ -227685,6 +227685,68 @@ null
 "total": 1460,
 "v": 3
 },
+"GEM/2026/B/8379482": {
+"h": {
+"dept": "Urban Development And Urban Housing Department Gujarat",
+"ms": "Gujarat",
+"off": "Mandavi",
+"org": "Nagarpalika",
+"ra": "Y"
+},
+"hv": 2,
+"items": [
+[
+"Camera For CCTV System (V3)",
+60,
+[
+"Gujarat"
+],
+[],
+null
+],
+[
+"Video Recorder For CCTV System (V2)",
+2,
+[
+"Gujarat"
+],
+[],
+null
+],
+[
+"Ethernet Cables",
+6100,
+[
+"Gujarat"
+],
+[],
+null
+],
+[
+"Server Or Network Rack (V2)",
+1,
+[
+"Gujarat"
+],
+[],
+null
+],
+[
+"Camera For CCTV System (V3)",
+4,
+[
+"Gujarat"
+],
+[],
+null
+]
+],
+"ok": true,
+"on": "2026-12-21",
+"src": "manual",
+"total": 6167,
+"v": 3
+},
 "GEM/2026/B/8381549": {
 "h": {
 "dept": "Indian Oil Corporation Limited",
